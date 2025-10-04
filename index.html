@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI Simplified Hub</title>
+  <meta name="description" content="Learn AI for work & school with simple tutorials, prompt library, and ready templates. EN/SW." />
+  <style>
+    :root{
+      --bg:#f7f8fb; --card:#ffffff; --ink:#0f172a; --muted:#475569; --brand:#3b82f6; --brand-2:#6366f1; --ok:#16a34a; --warn:#f59e0b; --ring:rgba(59,130,246,.35);
+      --radius:18px; --shadow:0 10px 24px rgba(2,6,23,.08),0 2px 8px rgba(2,6,23,.06);
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+    a{color:inherit;text-decoration:none}
+    .container{max-width:1120px;margin:0 auto;padding:0 20px}
+    /* Header */
+    .header{position:sticky;top:0;background:rgba(255,255,255,.9);backdrop-filter:saturate(180%) blur(8px);border-bottom:1px solid #eef2f7;z-index:20}
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
+    .brand{display:flex;align-items:center;gap:12px;font-weight:700}
+    .logo{width:36px;height:36px;border-radius:12px;background:linear-gradient(135deg,var(--brand),var(--brand-2));display:inline-grid;place-items:center;color:white;font-size:18px;box-shadow:var(--shadow)}
+    .search{flex:1;max-width:560px;display:flex;align-items:center;background:#fff;border:1px solid #e6eaf3;border-radius:14px;padding:8px 12px;gap:8px}
+    .search input{flex:1;border:0;outline:0;font-size:14px}
+    .chip{display:inline-flex;align-items:center;gap:8px;border-radius:999px;background:#eef2ff;padding:8px 12px;color:#3730a3;font-weight:600}
+    .btn{display:inline-flex;align-items:center;justify-content:center;padding:10px 16px;border-radius:12px;border:1px solid transparent;font-weight:600;cursor:pointer;transition:.2s}
+    .btn.primary{background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;box-shadow:var(--shadow)}
+    .btn.ghost{background:#fff;border-color:#e6eaf3}
+    .btn:hover{transform:translateY(-1px)}
+    .lang-toggle{display:flex;gap:6px;background:#fff;border:1px solid #e6eaf3;border-radius:12px;padding:4px}
+    .lang-toggle button{padding:6px 10px;border-radius:8px;border:0;background:transparent;font-weight:600;cursor:pointer}
+    .lang-toggle button.active{background:#eef2ff;color:#3730a3}
+
+    /* Hero */
+    .hero{padding:64px 0}
+    .hero-card{background:linear-gradient(180deg,#ffffff, #f6f8ff);border:1px solid #e6eaf3;border-radius:var(--radius);box-shadow:var(--shadow);padding:32px;display:grid;grid-template-columns:1.2fr .8fr;gap:20px}
+    .hero h1{font-size:36px;margin:0 0 10px}
+    .hero p{color:var(--muted);margin:0 0 18px}
+    .hero .actions{display:flex;gap:10px;flex-wrap:wrap}
+    .hero .illus{border-radius:16px;background:conic-gradient(from 180deg at 50% 50%, #e0e7ff, #dbeafe, #e9d5ff);min-height:220px;display:grid;place-items:center}
+    .hero .illus small{color:#334155}
+
+    /* Quick tiles */
+    .grid{display:grid;gap:16px}
+    .tiles{grid-template-columns:repeat(4,1fr)}
+    .card{background:var(--card);border:1px solid #e6eaf3;border-radius:var(--radius);box-shadow:var(--shadow);padding:18px}
+    .card h3{margin:0 0 8px;font-size:18px}
+    .card p{margin:0;color:var(--muted)}
+
+    /* Sections */
+    section{padding:26px 0}
+    .section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+    .section-head h2{margin:0;font-size:22px}
+
+    /* Cards: tutorials/prompts */
+    .cards{grid-template-columns:repeat(3,1fr)}
+    .mini{display:flex;flex-direction:column;gap:10px}
+    .tag{display:inline-flex;align-items:center;font-size:12px;padding:4px 8px;border-radius:999px;background:#f1f5f9;color:#0f172a;border:1px solid #e2e8f0}
+    .meta{display:flex;gap:8px;align-items:center;color:var(--muted);font-size:12px}
+    .copy{padding:8px 10px;border-radius:10px;border:1px dashed #c7d2fe;background:#eef2ff;font-weight:600;cursor:pointer}
+
+    /* Use-cases */
+    .usecases{grid-template-columns:repeat(5,1fr)}
+
+    /* Newsletter */
+    .newsletter{display:flex;gap:10px}
+    .newsletter input{flex:1;padding:12px 14px;border-radius:12px;border:1px solid #e6eaf3}
+
+    /* Footer */
+    footer{padding:30px 0;color:#475569}
+    footer .cols{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:20px}
+
+    /* Responsive */
+    @media (max-width: 980px){
+      .hero-card{grid-template-columns:1fr}
+      .tiles{grid-template-columns:repeat(2,1fr)}
+      .cards{grid-template-columns:repeat(2,1fr)}
+      .usecases{grid-template-columns:repeat(3,1fr)}
+      footer .cols{grid-template-columns:1fr 1fr}
+    }
+    @media (max-width: 640px){
+      .nav{flex-wrap:wrap;height:auto;padding:10px 0}
+      .search{order:3;width:100%}
+      .tiles{grid-template-columns:1fr}
+      .cards{grid-template-columns:1fr}
+      .usecases{grid-template-columns:1fr 1fr}
+      footer .cols{grid-template-columns:1fr}
+      .hero h1{font-size:28px}
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="container nav">
+      <div class="brand" aria-label="Site brand">
+        <div class="logo" aria-hidden="true">AI</div>
+        <span>AI Simplified Hub</span>
+      </div>
+      <label class="search" aria-label="Search tutorials and prompts">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M21 21l-4.35-4.35" stroke="#64748b" stroke-width="2" stroke-linecap="round"/><circle cx="11" cy="11" r="7" stroke="#64748b" stroke-width="2" fill="none"/></svg>
+        <input id="q" type="search" placeholder="Search tutorials, prompts, templates…" oninput="filterCards()" />
+      </label>
+      <div class="lang-toggle" role="group" aria-label="Language toggle">
+        <button id="btn-en" class="active" onclick="setLang('en')">EN</button>
+        <button id="btn-sw" onclick="setLang('sw')">SW</button>
+      </div>
+      <a href="#tutorials" class="btn primary" id="cta-start">Start Learning</a>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container hero-card">
+      <div>
+        <h1 id="hero-title">Learn AI for work & school, step by step</h1>
+        <p id="hero-desc">Simple tutorials, a practical prompt library, and ready-to-use templates. Built for Kenya. English & Kiswahili.</p>
+        <div class="actions">
+          <a class="btn primary" href="#tutorials" id="cta-hero-primary">Start Learning</a>
+          <a class="btn ghost" href="#prompts" id="cta-hero-secondary">Browse Prompts</a>
+          <span class="chip" title="No coding needed">No Coding Needed</span>
+        </div>
+      </div>
+      <div class="illus">
+        <small>✨ Fast, friendly & beginner-first</small>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quick Tiles -->
+  <section class="container">
+    <div class="grid tiles">
+      <article class="card mini">
+        <h3>Tutorials</h3>
+        <p>Short videos + step-by-step guides.</p>
+        <div class="meta"><span class="tag">Beginner</span><span class="tag">Teacher</span></div>
+      </article>
+      <article class="card mini">
+        <h3>Prompt Library</h3>
+        <p>Copy & tweak prompts for your role.</p>
+        <div class="meta"><span class="tag">Copy‑ready</span><span class="tag">English/Kiswahili</span></div>
+      </article>
+      <article class="card mini">
+        <h3>Tool Demos</h3>
+        <p>ChatGPT, Canva, Docs, Sheets & more.</p>
+        <div class="meta"><span class="tag">Hands‑on</span><span class="tag">Free tools</span></div>
+      </article>
+      <article class="card mini">
+        <h3>Templates</h3>
+        <p>Lesson plans, CV booster, invoices, posts.</p>
+        <div class="meta"><span class="tag">1‑click</span><span class="tag">Printable</span></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Trending / Tutorials -->
+  <section class="container" id="tutorials">
+    <div class="section-head">
+      <h2 id="sec-trending">Trending this week</h2>
+      <a class="btn ghost" href="#">View all</a>
+    </div>
+    <div class="grid cards" id="card-list">
+      <!-- Tutorial cards (filterable) -->
+      <article class="card mini" data-tags="beginner teacher chatgpt safety">
+        <h3>ChatGPT Basics & Safety</h3>
+        <p>Set up, ask better questions, avoid common mistakes.</p>
+        <div class="meta"><span>7 min</span> • <span>Beginner</span></div>
+      </article>
+      <article class="card mini" data-tags="canva design poster branding">
+        <h3>Canva + AI: Simple Posters</h3>
+        <p>Create a school or business poster in 10 minutes.</p>
+        <div class="meta"><span>9 min</span> • <span>Beginner</span></div>
+      </article>
+      <article class="card mini" data-tags="google sheets analysis sme finance">
+        <h3>Sheets: Automate Reports with AI</h3>
+        <p>Turn raw data into neat summaries for SMEs.</p>
+        <div class="meta"><span>8 min</span> • <span>Intermediate</span></div>
+      </article>
+      <article class="card mini" data-tags="teacher lesson plan template">
+        <h3>Lesson‑Plan Generator</h3>
+        <p>Use a template to draft a full lesson plan.</p>
+        <div class="meta"><span>5 min</span> • <span>Template</span></div>
+      </article>
+      <article class="card mini" data-tags="student study notes summarization">
+        <h3>Notes to Study Guide</h3>
+        <p>Summarize class notes into exam‑ready points.</p>
+        <div class="meta"><span>6 min</span> • <span>Beginner</span></div>
+      </article>
+      <article class="card mini" data-tags="sme marketing captions social media">
+        <h3>SME Social Captions</h3>
+        <p>Generate 7 days of captions for your shop.</p>
+        <div class="meta"><span>6 min</span> • <span>Template</span></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Beginner Track -->
+  <section class="container">
+    <div class="section-head">
+      <h2 id="sec-begin">Beginner Track: Start Here</h2>
+      <span class="tag">5 lessons</span>
+    </div>
+    <div class="grid cards">
+      <article class="card mini"><h3>What AI is (and isn’t)</h3><p>Understand terms, limits, and ethics.</p></article>
+      <article class="card mini"><h3>Prompting Fundamentals</h3><p>Role, Task, Context, Constraints, Output.</p></article>
+      <article class="card mini"><h3>ChatGPT for Teachers</h3><p>Rubrics, schemes of work, questions.</p></article>
+      <article class="card mini"><h3>Canva for Quick Wins</h3><p>Logos, posters, lesson visuals.</p></article>
+      <article class="card mini"><h3>Docs & Sheets with AI</h3><p>Summaries, clean data, reports.</p></article>
+    </div>
+  </section>
+
+  <!-- Use-cases -->
+  <section class="container">
+    <div class="section-head"><h2 id="sec-use">Use‑cases</h2></div>
+    <div class="grid usecases">
+      <div class="card mini"><h3>Teacher</h3><p>Lesson plans, quizzes, feedback.</p></div>
+      <div class="card mini"><h3>Student</h3><p>Study guides, revisions, clarity.</p></div>
+      <div class="card mini"><h3>SME</h3><p>Captions, product pages, invoices.</p></div>
+      <div class="card mini"><h3>Creator</h3><p>Video scripts, hooks, titles.</p></div>
+      <div class="card mini"><h3>Civil Servant</h3><p>Reports, memos, briefs.</p></div>
+    </div>
+  </section>
+
+  <!-- Prompt Library demo -->
+  <section class="container" id="prompts">
+    <div class="section-head">
+      <h2 id="sec-prompts">Prompt Library (Demo)</h2>
+      <small class="muted">Click copy to use anywhere</small>
+    </div>
+    <div class="grid cards">
+      <article class="card mini">
+        <h3>Teacher: Create a lesson plan</h3>
+        <p id="p1">You are an expert teacher in Kenya. Create a 40‑minute lesson plan on {topic} for Form {form}, aligned to CBC where relevant, include objectives, activities, and assessment.</p>
+        <button class="copy" onclick="copyText('#p1')">Copy Prompt</button>
+      </article>
+      <article class="card mini">
+        <h3>SME: 7 social captions</h3>
+        <p id="p2">You are a friendly marketer. Write 7 social media captions for a {business_type} in Kisii, tone {tone}, include CTAs and relevant hashtags.</p>
+        <button class="copy" onclick="copyText('#p2')">Copy Prompt</button>
+      </article>
+      <article class="card mini">
+        <h3>Student: Turn notes to study guide</h3>
+        <p id="p3">Summarize these notes into a study guide with headings, bullet points, and 5 practice questions: {paste_notes_here}.</p>
+        <button class="copy" onclick="copyText('#p3')">Copy Prompt</button>
+      </article>
+    </div>
+  </section>
+
+  <!-- Newsletter -->
+  <section class="container">
+    <div class="card">
+      <div class="section-head"><h2 id="sec-news">Get weekly AI tips (EN/SW)</h2></div>
+      <form class="newsletter" onsubmit="event.preventDefault(); alert('Subscribed!');">
+        <input type="email" placeholder="Enter your email" aria-label="Email" required />
+        <button class="btn primary" type="submit">Subscribe</button>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container cols">
+      <div>
+        <div class="brand" style="margin-bottom:10px"><div class="logo">AI</div><strong>AI Simplified Hub</strong></div>
+        <p style="margin-top:0">Responsible AI for learning and work. Kenya‑first, beginner‑friendly.</p>
+      </div>
+      <div>
+        <strong>Learn</strong>
+        <ul>
+          <li><a href="#tutorials">Tutorials</a></li>
+          <li><a href="#prompts">Prompt Library</a></li>
+          <li><a href="#">Templates</a></li>
+        </ul>
+      </div>
+      <div>
+        <strong>About</strong>
+        <ul>
+          <li><a href="#">Our Mission</a></li>
+          <li><a href="#">Contact</a></li>
+          <li><a href="#">Responsible AI</a></li>
+        </ul>
+      </div>
+      <div>
+        <strong>Legal</strong>
+        <ul>
+          <li><a href="#">Privacy</a></li>
+          <li><a href="#">Terms</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container" style="margin-top:14px;color:#94a3b8">© <span id="year"></span> AI Simplified Hub</div>
+  </footer>
+
+  <script>
+    // Live year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Simple search filter for tutorial cards
+    function filterCards(){
+      const q = (document.getElementById('q').value || '').toLowerCase().trim();
+      const cards = document.querySelectorAll('#card-list .card');
+      cards.forEach(c => {
+        const hay = (c.innerText + ' ' + (c.dataset.tags||'')).toLowerCase();
+        c.style.display = hay.includes(q) ? '' : 'none';
+      });
+    }
+
+    // Copy to clipboard
+    function copyText(sel){
+      const el = document.querySelector(sel);
+      if(!el) return;
+      const text = el.innerText;
+      navigator.clipboard.writeText(text).then(()=>{
+        toast('Copied to clipboard');
+      }).catch(()=>alert('Copy failed'));
+    }
+
+    // Tiny toast
+    function toast(msg){
+      const t = document.createElement('div');
+      t.textContent = msg; t.style.position='fixed'; t.style.bottom='18px'; t.style.left='50%'; t.style.transform='translateX(-50%)';
+      t.style.background='var(--ink)'; t.style.color='#fff'; t.style.padding='10px 14px'; t.style.borderRadius='12px'; t.style.boxShadow='var(--shadow)'; t.style.zIndex='50';
+      document.body.appendChild(t); setTimeout(()=>t.remove(),1600);
+    }
+
+    // Language toggle (basic demo: switches selected strings)
+    const dict = {
+      en: {
+        heroTitle: 'Learn AI for work & school, step by step',
+        heroDesc: 'Simple tutorials, a practical prompt library, and ready-to-use templates. Built for Kenya. English & Kiswahili.',
+        start: 'Start Learning', browse: 'Browse Prompts', trending: 'Trending this week', begin: 'Beginner Track: Start Here', use: 'Use‑cases', prompts: 'Prompt Library (Demo)', news: 'Get weekly AI tips (EN/SW)'
+      },
+      sw: {
+        heroTitle: 'Jifunze AI kwa kazi na shule, hatua kwa hatua',
+        heroDesc: 'Mafunzo rahisi, maktaba ya vihusisho (prompts), na templeti tayari kutumia. Imetengenezwa kwa Kenya. Kiingereza na Kiswahili.',
+        start: 'Anza Kujifunza', browse: 'Tazama Vihusisho', trending: 'Vinavyoendelea wiki hii', begin: 'Mwanzo: Kozi za Msingi', use: 'Matumizi', prompts: 'Maktaba ya Vihusisho (Majaribio)', news: 'Pokea vidokezo vya AI kila wiki (EN/SW)'
+      }
+    };
+    function setLang(l){
+      const enBtn = document.getElementById('btn-en');
+      const swBtn = document.getElementById('btn-sw');
+      enBtn.classList.toggle('active', l==='en');
+      swBtn.classList.toggle('active', l==='sw');
+      const t = dict[l];
+      document.getElementById('hero-title').textContent = t.heroTitle;
+      document.getElementById('hero-desc').textContent = t.heroDesc;
+      document.getElementById('cta-start').textContent = t.start;
+      document.getElementById('cta-hero-primary').textContent = t.start;
+      document.getElementById('cta-hero-secondary').textContent = t.browse;
+      document.getElementById('sec-trending').textContent = t.trending;
+      document.getElementById('sec-begin').textContent = t.begin;
+      document.getElementById('sec-use').textContent = t.use;
+      document.getElementById('sec-prompts').textContent = t.prompts;
+      document.getElementById('sec-news').textContent = t.news;
+    }
+  </script>
+</body>
+</html>
