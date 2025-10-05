@@ -158,37 +158,42 @@
       <h2 id="sec-trending">Trending this week</h2>
       <a class="btn ghost" href="#">View all</a>
     </div>
-    <div class="grid cards" id="card-list">
-      <!-- Tutorial cards (filterable) -->
+    $1
       <article class="card mini" data-tags="beginner teacher chatgpt safety">
         <h3>ChatGPT Basics & Safety</h3>
         <p>Set up, ask better questions, avoid common mistakes.</p>
         <div class="meta"><span>7 min</span> • <span>Beginner</span></div>
+        <a class="btn primary" href="#t-chatgpt-basics">Open Guide</a>
       </article>
-      <article class="card mini" data-tags="canva design poster branding">
+      <article class="card mini" data-tags="canva design poster branding ai">
         <h3>Canva + AI: Simple Posters</h3>
         <p>Create a school or business poster in 10 minutes.</p>
         <div class="meta"><span>9 min</span> • <span>Beginner</span></div>
+        <a class="btn primary" href="#t-canva-ai">Open Guide</a>
       </article>
-      <article class="card mini" data-tags="google sheets analysis sme finance">
+      <article class="card mini" data-tags="google sheets analysis sme finance ai">
         <h3>Sheets: Automate Reports with AI</h3>
         <p>Turn raw data into neat summaries for SMEs.</p>
         <div class="meta"><span>8 min</span> • <span>Intermediate</span></div>
+        <a class="btn primary" href="#t-sheets-ai">Open Guide</a>
       </article>
       <article class="card mini" data-tags="teacher lesson plan template">
         <h3>Lesson‑Plan Generator</h3>
         <p>Use a template to draft a full lesson plan.</p>
         <div class="meta"><span>5 min</span> • <span>Template</span></div>
+        <a class="btn primary" href="#t-lesson-plan">Open Guide</a>
       </article>
       <article class="card mini" data-tags="student study notes summarization">
         <h3>Notes to Study Guide</h3>
         <p>Summarize class notes into exam‑ready points.</p>
         <div class="meta"><span>6 min</span> • <span>Beginner</span></div>
+        <a class="btn primary" href="#t-notes-guide">Open Guide</a>
       </article>
       <article class="card mini" data-tags="sme marketing captions social media">
         <h3>SME Social Captions</h3>
         <p>Generate 7 days of captions for your shop.</p>
         <div class="meta"><span>6 min</span> • <span>Template</span></div>
+        <a class="btn primary" href="#t-sme-captions">Open Guide</a>
       </article>
     </div>
   </section>
@@ -206,9 +211,70 @@
       <article class="card mini"><h3>Canva for Quick Wins</h3><p>Logos, posters, lesson visuals.</p></article>
       <article class="card mini"><h3>Docs & Sheets with AI</h3><p>Summaries, clean data, reports.</p></article>
     </div>
-  </section>
+  
+  <!-- All Tutorials: Detailed Guides -->
+  <section class="container" id="all-tutorials">
+    <div class="section-head">
+      <h2>Step‑by‑Step Guides</h2>
+      <span class="tag">Practical • Kenya context • No coding</span>
+    </div>
 
-  <!-- Use-cases -->
+    <div class="card" id="t-chatgpt-basics">
+      <h3>ChatGPT Basics & Safety</h3>
+      <ol>
+        <li>Open chat.openai.com and sign in (or create a free account).</li>
+        <li>Start with a clear goal: <em>“Help me draft a Form 3 Chemistry lesson on acids and bases.”</em></li>
+        <li>Use the prompting frame: <strong>Role</strong> (expert teacher), <strong>Task</strong>, <strong>Context</strong> (CBC/KCSE), <strong>Constraints</strong> (time, tone), <strong>Output</strong> (table/bullets).</li>
+        <li>Safety: never paste personal student data; review outputs before sharing; cite sources if used.</li>
+        <li>Try this: <button class="copy" onclick="copyText('#demo1')">Copy Demo Prompt</button></li>
+      </ol>
+      <p id="demo1">You are a Kenyan secondary school teacher. Create a 40‑minute lesson outline on Acids and Bases for Form 3, aligned to CBC where relevant. Include objectives, starter activity, main activity, differentiation, and a short exit ticket.</p>
+    </div>
+
+    <div class="card" id="t-canva-ai" style="margin-top:16px;">
+      <h3>Canva + AI: Simple Posters</h3>
+      <ol>
+        <li>Visit canva.com and create a free account.</li>
+        <li>Click <strong>Create a design → Poster</strong>.</li>
+        <li>In the editor, use <strong>Design</strong> tab to pick a clean template.</li>
+        <li>Use Canva’s <strong>Magic Write</strong> (Docs) or <strong>Text to Image</strong> (optional) to generate text/graphics.</li>
+        <li>Replace text with your event details; export as PDF/PNG.</li>
+      </ol>
+      <p id="demo2">Create a simple, readable poster for a school event titled “STEM Day”. Include date, venue, short agenda, and a clear CTA: “All students welcome”. Keep colors high‑contrast and fonts large.</p>
+      <button class="copy" onclick="copyText('#demo2')">Copy Poster Brief</button>
+    </div>
+
+    <div class="card" id="t-sheets-ai" style="margin-top:16px;">
+      <h3>Google Sheets: Automate Reports with AI</h3>
+      <ol>
+        <li>Open Google Sheets and paste raw sales data (Date, Product, Qty, Price).</li>
+        <li>Use <strong>=SUM()</strong>, <strong>=UNIQUE()</strong>, and <strong>=QUERY()</strong> to summarize by product.</li>
+        <li>Draft an AI brief using the Copy button, then paste into your AI tool to generate a paragraph report.</li>
+      </ol>
+      <p id="demo3">Summarize this table into a weekly sales report: total revenue, top 3 products, and 1 recommendation. Keep it concise for an SME owner in Kisii.</p>
+      <button class="copy" onclick="copyText('#demo3')">Copy SME Report Brief</button>
+    </div>
+
+    <div class="card" id="t-lesson-plan" style="margin-top:16px;">
+      <h3>Lesson‑Plan Generator</h3>
+      <ol>
+        <li>Pick your subject and topic (e.g., Form 2 Biology: Photosynthesis).</li>
+        <li>Use the prompt below; paste into your AI tool.</li>
+        <li>Copy the output to a Word/Google Doc and adjust timings to your class.</li>
+      </ol>
+      <p id="demo4">You are an expert Kenyan teacher. Create a detailed 40‑minute lesson plan on Photosynthesis (Form 2), including objectives, prior knowledge, materials, activities (starter, main, plenary), differentiation, assessment, and homework.</p>
+      <button class="copy" onclick="copyText('#demo4')">Copy Lesson Plan Prompt</button>
+    </div>
+
+    <div class="card" id="t-notes-guide" style="margin-top:16px;">
+      <h3>Notes → Study Guide</h3>
+      <ol>
+        <li>Paste your raw notes into the prompt area of your AI tool.</li>
+        <li>Ask for headings, bullet points, and practice questions.</li>
+        <li>Review for accuracy; add your own examples.</li>
+      </ol>
+      <p id="demo5">Turn these notes into a study guide with clear headings, key points, and 5 practice questions. Keep it exam‑focused and concise: {paste notes here}.</p>
+      <button class="copy" onclick="copyText
   <section class="container">
     <div class="section-head"><h2 id="sec-use">Use‑cases</h2></div>
     <div class="grid usecases">
